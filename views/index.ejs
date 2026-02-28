@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITNESS PRO | Home</title>
+
+<style>
+
+body{
+background:#0b0f14;
+color:white;
+font-family:Segoe UI;
+margin:0;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:18px 40px;
+background:#111;
+border-bottom:2px solid #00ffd5;
+}
+
+.brand{
+font-size:22px;
+font-weight:bold;
+color:#00ffd5;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+margin:0;
+padding:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* HERO */
+
+header{
+text-align:center;
+padding:70px 20px 10px;
+}
+
+header h1{
+font-size:42px;
+color:#00ffd5;
+}
+
+header p{
+opacity:.8;
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:#141a22;
+padding:30px;
+border-radius:14px;
+border:2px solid #00ffd5;
+box-shadow:0 0 20px rgba(0,255,213,.35);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* BUTTON AREA */
+
+.cta{
+text-align:center;
+margin:30px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:10px;
+margin:10px;
+font-size:17px;
+cursor:pointer;
+}
+
+.signup{background:#00ffd5;font-weight:bold;}
+.login{background:#2979ff;color:white;}
+
+/* FOOTER */
+
+footer{
+margin-top:60px;
+background:#111;
+padding:25px;
+text-align:center;
+font-size:14px;
+}
+
+footer a{
+color:#00ffd5;
+margin:0 10px;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="brand">🏋️ FITNESS PRO </div>
+
+<ul>
+<li><a href="/fitness_calculator">Fitness Calculator</a></li>
+<li><a href="/diet">Diet Plan</a></li>
+<li><a href="/workout_plan">Workout Plan</a></li>
+<li><a href="/login">Login</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header>
+
+<h1>Empower Your Fitness Journey</h1>
+
+<p>Smart fitness planner for workouts, calories, and diet — all in one dashboard.</p>
+
+</header>
+
+<!-- FEATURE CARDS -->
+
+<div class="features">
+
+<div class="card">
+<h3>📊 Fitness Calculator</h3>
+<p>Calculate BMR, TDEE, and recommended calories automatically.</p>
+</div>
+
+<div class="card">
+<h3>🥗 Diet Planner</h3>
+<p>Get diet suggestions based on bulking, cutting, or lean goals.</p>
+</div>
+
+<div class="card">
+<h3>🏋️ Workout Planner</h3>
+<p>Daily workout routine automatically generated for you.</p>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+<a href="/about">About</a> |
+<a href="/privacy">Privacy</a> |
+<a href="/terms">Terms</a> |
+<a href="/contact">Contact</a>
+</p>
+
+<p>© 2026 Fitness PRO </p>
+
+</footer>
+
+</body>
+</html>

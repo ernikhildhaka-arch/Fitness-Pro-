@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Planner</title>
+
+<style>
+body{
+background:#0b0f14;
+font-family:Segoe UI;
+color:white;
+margin:0;
+}
+
+.container{
+width:440px;
+margin:50px auto;
+background:#141a22;
+padding:40px;
+border-radius:18px;
+border:2px solid #00ffd5;
+box-shadow:0 0 35px rgba(0,255,213,.25);
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+}
+
+input,select{
+width:100%;
+padding:13px;
+margin:8px 0;
+border-radius:10px;
+border:none;
+background:#0f141b;
+color:white;
+outline:none;
+}
+
+button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#00ffd5,#2979ff);
+color:black;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 20px rgba(0,255,213,.6);
+}
+
+.result{
+margin-top:30px;
+background:#0f141b;
+padding:20px;
+border-radius:12px;
+border:1px solid #00ffd5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔥 Fitness Calorie Planner</h1>
+
+<form method="POST" action="/fitness_calculator">
+
+<input type="text" name="name" placeholder="Name" required>
+<input type="number" name="age" placeholder="Age" required>
+
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+
+<input type="number" step="0.1" name="weight" placeholder="Weight (kg)" required>
+<input type="number" step="0.1" name="height" placeholder="Height (cm)" required>
+
+<select name="activity" required>
+<option value="">Activity Level</option>
+<option value="1">Sedentary</option>
+<option value="2">Lightly active</option>
+<option value="3">Moderately active</option>
+<option value="4">Very active</option>
+<option value="5">Super active</option>
+</select>
+
+<select name="goal" required>
+<option value="">Fitness Goal</option>
+<option value="1">Bulking</option>
+<option value="2">Cutting</option>
+<option value="3">Lean</option>
+</select>
+
+<input type="number" step="0.1" name="weight_change" placeholder="Target Weight Change (kg)" required>
+<input type="number" name="days" placeholder="In how many days?" required>
+
+<button type="submit">Generate Plan</button>
+
+</form>
+
+<!-- 🔥 RESULT SECTION (VERY IMPORTANT) -->
+<% if (typeof result !== "undefined") { %>
+<div class="result">
+    <h3>🔥 Results for <%= result.name %></h3>
+    <p><strong>BMR:</strong> <%= result.bmr %> kcal</p>
+    <p><strong>TDEE:</strong> <%= result.tdee %> kcal</p>
+    <p><strong>Target Calories:</strong> <%= result.targetCalories %> kcal</p>
+    <p><strong>Protein Per Day:</strong> <%= result.protein %> g</p>
+</div>
+<% } %>
+
+</div>
+
+</body>
+</html>

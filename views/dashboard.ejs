@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#0b0f14;
+    color:white;
+}
+
+.top{
+    background:#111;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #00ffd5;
+}
+
+.nav-links a{
+    color:#00ffd5;
+    margin-right:15px;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    text-decoration:underline;
+}
+
+.logout{
+    background:red;
+    border:none;
+    color:white;
+    padding:8px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+.container{
+    padding:40px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.card{
+    background:#141a22;
+    width:360px;
+    padding:25px;
+    margin:18px;
+    border-radius:14px;
+    border:2px solid #00ffd5;
+    box-shadow:0 0 18px rgba(0,255,213,.35);
+}
+
+.card h3{
+    margin-top:0;
+    text-align:center;
+}
+
+li{
+    text-align:left;
+    margin:6px 0;
+}
+
+.stat{
+    font-size:16px;
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top">
+    <h2>🏋️ Fitness Dashboard</h2>
+
+    <div class="nav-links">
+        <a href="/fitness_calculator">Fitness Calculator</a>
+        <a href="/diet">Diet Plan</a>
+        <a href="/workout_plan">Workout Plan</a>
+        <a href="/edit-profile">Edit Profile</a>
+
+        Welcome, <strong><%= user.name %></strong>
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+    
+<h1>Your Personalized Fitness Plan</h1>
+
+<div class="cards">
+
+<!-- FITNESS STATS CARD -->
+<div class="card">
+<h3>🔥 Health Metrics</h3>
+<p class="stat">BMR: <%= fitness.bmr %> kcal</p>
+<p class="stat">TDEE: <%= fitness.tdee %> kcal</p>
+<p class="stat">Target Calories: <%= fitness.target_calories %> kcal</p>
+<p class="stat">Protein Per Day: <%= fitness.protein_per_day %> g</p>
+<p class="stat">Goal: <%= fitness.goal %></p>
+</div>
+
+<!-- WORKOUT PLAN CARD -->
+<div class="card">
+<h3>🏋️ Weekly Workout Plan</h3>
+<% for(let day in workout.weekly_plan){ %>
+    <strong><%= day %></strong>
+    <ul>
+        <% workout.weekly_plan[day].forEach(ex => { %>
+            <li><%= ex %></li>
+        <% }) %>
+    </ul>
+<% } %>
+</div>
+
+<!-- DIET PLAN CARD -->
+<div class="card">
+<h3>🥗 Diet Plan</h3>
+<% for(let mealTime in diet.meals){ %>
+    <h4><%= mealTime %></h4>
+    <ul>
+        <% diet.meals[mealTime].forEach(item => { %>
+            <li><%= item %></li>
+        <% }) %>
+    </ul>
+<% } %>
+</div>
+
+</div>
+</div>
+
+<script>
+function logout(){
+    window.location="/logout";
+}
+</script>
+
+</body>
+</html>

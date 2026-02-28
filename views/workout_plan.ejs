@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Workout Planner</title>
+
+<style>
+body{
+    background:#0b0f14;
+    font-family:Segoe UI;
+    color:white;
+    margin:0;
+}
+
+/* MAIN BOX */
+.container{
+    width:440px;
+    margin:60px auto;
+    background:#141a22;
+    padding:40px;
+    border-radius:18px;
+    border:2px solid #00ffd5;
+    box-shadow:0 0 35px rgba(0,255,213,.25);
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* INPUTS */
+select{
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    background:#0f141b;
+    color:white;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#00ffd5,#2979ff);
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 20px rgba(0,255,213,.6);
+}
+
+/* RESULT */
+.result{
+    margin-top:30px;
+    background:#0f141b;
+    padding:20px;
+    border-radius:12px;
+    border:1px solid #00ffd5;
+}
+
+.result h3{
+    margin-top:18px;
+    color:#00ffd5;
+}
+
+ul{
+    padding-left:18px;
+}
+
+li{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏋️ Workout Plan Generator</h1>
+
+<form method="POST" action="/workout_plan">
+
+<select name="goal" required>
+<option value="">Select your goal</option>
+<option value="bulking">Bulking</option>
+<option value="cutting">Cutting</option>
+<option value="lean">Lean</option>
+</select>
+
+<select name="activity" required>
+<option value="">Activity Level</option>
+<option value="high">High</option>
+<option value="medium">Medium</option>
+<option value="low">Low</option>
+</select>
+
+<select name="preference" required>
+<option value="">Workout Preference</option>
+<option value="gym">Gym</option>
+<option value="home">Home</option>
+</select>
+
+<button type="submit">Generate Plan</button>
+
+</form>
+
+<!-- RESULT SECTION -->
+<% if (typeof workoutPlan !== 'undefined') { %>
+<div class="result">
+    <h3>Your Workout Plan:</h3>
+
+    <% for (let day in workoutPlan) { %>
+        <h4><%= day %></h4>
+        <ul>
+            <% workoutPlan[day].forEach(function(exercise){ %>
+                <li><%= exercise %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+</div>
+<% } %>
+
+</div>
+
+</body>
+</html>

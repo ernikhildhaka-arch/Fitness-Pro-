@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Profile</title>
+
+<style>
+body{
+background:#0b0f14;
+font-family:Segoe UI;
+color:white;
+text-align:center;
+}
+
+.box{
+width:380px;
+margin:60px auto;
+background:#141a22;
+padding:35px;
+border-radius:14px;
+border:2px solid #00ffd5;
+box-shadow:0 0 20px rgba(0,255,213,.3);
+}
+
+input, select{
+width:90%;
+padding:12px;
+margin:10px;
+border:none;
+border-radius:8px;
+background:#1e2631;
+color:white;
+}
+
+button{
+padding:13px 30px;
+border:none;
+border-radius:8px;
+background:#00ffd5;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#00c4a7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Edit Profile</h2>
+
+<form action="/edit-profile" method="POST">
+
+<input name="name" value="<%= user.name %>" required>
+
+<input name="age" type="number" value="<%= user.age %>" required>
+
+<input name="weight" type="number" value="<%= user.weight %>" required>
+
+<input name="height" type="number" value="<%= user.height %>" required>
+
+<select name="goalType" required>
+<option value="bulking" <%= user.goalType === "bulking" ? "selected" : "" %>>Bulking</option>
+<option value="cutting" <%= user.goalType === "cutting" ? "selected" : "" %>>Cutting</option>
+<option value="lean" <%= user.goalType === "lean" ? "selected" : "" %>>Lean</option>
+</select>
+
+<select name="activityLevel" required>
+<option value="low" <%= user.activityLevel === "low" ? "selected" : "" %>>Low</option>
+<option value="medium" <%= user.activityLevel === "medium" ? "selected" : "" %>>Medium</option>
+<option value="high" <%= user.activityLevel === "high" ? "selected" : "" %>>High</option>
+</select>
+
+<select name="dietPreference" required>
+<option value="veg" <%= user.dietPreference === "veg" ? "selected" : "" %>>Vegetarian</option>
+<option value="non-veg" <%= user.dietPreference === "non-veg" ? "selected" : "" %>>Non-Vegetarian</option>
+</select>
+
+<br>
+
+<button type="submit">Update Profile</button>
+
+</form>
+
+<br>
+<a href="/dashboard" style="color:#00ffd5">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

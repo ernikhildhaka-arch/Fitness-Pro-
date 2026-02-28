@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+
+<style>
+body{
+background:#0b0f14;
+font-family:Segoe UI;
+color:white;
+text-align:center;
+}
+
+.box{
+width:380px;
+margin:60px auto;
+background:#141a22;
+padding:35px;
+border-radius:14px;
+border:2px solid #00ffd5;
+box-shadow:0 0 20px rgba(0,255,213,.3);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input, select{
+width:90%;
+padding:12px;
+margin:10px;
+border:none;
+border-radius:8px;
+background:#1e2631;
+color:white;
+}
+
+select{
+cursor:pointer;
+}
+
+button{
+padding:13px 30px;
+border:none;
+border-radius:8px;
+background:#00ffd5;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#00c4a7;
+}
+
+a{
+color:#00ffd5;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Create Account</h2>
+
+<form action="/signup" method="POST">
+
+<input name="name" placeholder="Full Name" required>
+
+<input name="age" type="number" placeholder="Age" required>
+
+<input name="weight" type="number" placeholder="Weight (kg)" required>
+
+<input name="height" type="number" step="0.01" placeholder="Height (cm)" required>
+
+<!-- Goal Selection -->
+<select name="goalType" required>
+<option value="">Select Goal</option>
+<option value="bulking">Bulking (Muscle Gain)</option>
+<option value="cutting">Cutting (Fat Loss)</option>
+<option value="lean">Lean Maintenance</option>
+</select>
+
+<!-- Activity Level -->
+<select name="activityLevel" required>
+<option value="">Activity Level</option>
+<option value="low">Low (Beginner)</option>
+<option value="medium">Medium (Regular Training)</option>
+<option value="high">High (Advanced)</option>
+</select>
+
+<!-- Diet Preference -->
+<select name="dietPreference" required>
+<option value="">Diet Preference</option>
+<option value="veg">Vegetarian</option>
+<option value="non-veg">Non-Vegetarian</option>
+</select>
+
+<input name="email" type="email" placeholder="Email Address" required>
+
+<input name="password" type="password" placeholder="Password" required>
+
+<br>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<br>
+Already have account? <a href="/login">Login</a>
+
+</div>
+
+</body>
+</html>
