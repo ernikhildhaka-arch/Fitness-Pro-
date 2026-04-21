@@ -41,7 +41,11 @@ app.get("/", (req, res) => res.render("index"));
 app.get("/login", (req, res) => res.render("login"));
 app.get("/signup", (req, res) => res.render("signup"));
 
+app.get("/edit-profile", (req, res) => {
+    if (!req.session.user) return res.redirect("/login");
 
+    res.render("edit-profile", { user: req.session.user });
+});
 
 
 app.get("/about", (req, res) => {
@@ -59,25 +63,6 @@ app.get("/terms", (req, res) => {
 app.get("/contact", (req, res) => {
     res.sendFile(path.join(__dirname, "views", "contact.html"));
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -179,6 +164,29 @@ app.post("/workout_plan", (req, res) => {
         console.error(error);
         res.send("Error generating workout plan");
     }
+});
+
+app.post("/edit-profile", (req, res) => {
+    if (!req.session.user) return res.redirect("/login");
+
+    const { name, age, weight, height, goalType, activityLevel, dietPreference } = req.body;
+
+    // Update session user
+    req.session.user.name = name;
+    req.session.user.age = age;
+    req.session.user.weight = weight;
+    req.session.user.height = height;
+    req.session.user.goalType = goalType;
+    req.session.user.activityLevel = activityLevel;
+    req.session.user.dietPreference = dietPreference;
+
+    // Update in users array
+    const index = users.findIndex(u => u.email === req.session.user.email);
+    if (index !== -1) {
+        users[index] = req.session.user;
+    }
+
+    res.redirect("/dashboard");
 });
 
 app.listen(PORT, () => {
